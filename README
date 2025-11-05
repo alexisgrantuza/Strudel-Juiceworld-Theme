@@ -1,3 +1,55 @@
 https://strudel.cc/#CgpzYW1wbGVzKCdnaXRodWI6ZWRkeWZsdXgvY3JhdGUnKSAgIApzZXRjcHMoLjYxKSAgICAgICAgICAgICAgICAgICAgICAgICAKCmxldCBjaG9yZHMgPSBjaG9yZCgiPEFtNyBFbTc%2BLzQiKS5kaWN0KCdpcmVhbCcpCgpzdGFjaygKICBzdGFjaygKICAgIC8vIG1haW4gODA4IGhpdHMgc3luY2VkIHRvIGtpY2sgcm9vdCBub3RlcwogICAgbigiWzAgfiAwIH5dIikuc2V0KGNob3JkcykucygiZ21fODA4OjEiKQogICAgICAuZ2FpbigxLjIpLmxwZigxMjAwKS5scHEoNCkKICAgICAgLnNlZ21lbnQoOCkuY2xpcChyYW5kLnJhbmdlKC42LC45NSkpCiAgICAgIC5tYXNrKCI8MSAwIDEgMD4vNCIpCiAgICAgIC5waGFzZXIoMC44KSwKICAgIC8vIGEgc2luZSBzdWIgdG8gZmlsbCBsb3cgZW5kIChsb25nIHN1c3RhaW4pCiAgICBuKCIwIH4gfiB%2BIikuc2V0KGNob3JkcykubW9kZSgicm9vdDpnMiIpCiAgICAgIC5zKCJzaW5lIikuZ2FpbiguOCkubHBmKDQwMCkuc2VnbWVudCg0KQogICAgICAubWFzaygiPDEgMCAwIDA%2BLzQiKQoKICApLmdhaW4oMC45NSksCgogIC8vIENIT1JEUyAvIEVMRUNUUklDIFBJQU5PIChtZWxhbmNob2xpYywgcmV2ZXJiICsgZGVsYXkpCiAgY2hvcmRzLm9mZnNldCgtMSkudm9pY2luZygpLnMoImdtX2VwaWFubzE6MSIpCiAgICAucGhhc2VyKDMpLnJvb20oLjYpLmRlbGF5KC4zNzUpCiAgICAubHBmKHNpbmUucmFuZ2UoODAwLDI1MDApLnNsb3coMTIpKS5nYWluKC44KSwKCiAgLy8gTUVMT0RZIHZvaWNlIChzcGFyc2UsIHBpdGNoZWQsIHZvY2FsLWNob3AgbGlrZSDigJQgdXNlIGEgdm9jYWwgc2FtcGxlIGlmIGF2YWlsYWJsZSkKICBuKCI8MCAyIH4gND4iKS5zZXQoY2hvcmRzKS52b2ljaW5nKCkucygiZ21fcmVlZDE6MSIpCiAgICAuc2VnbWVudCg2KS5jaHVuaygyLCBmYXN0KDEuMikpCiAgICAuZGVsYXkoLjI1KS5yb29tKC40KS5jbGlwKC43KQogICAgLnJhcmVseShwbHkoIjQiKSkuZ2FpbiguNiksCgogIC8vIEFtYmllbnQgdGV4dHVyZSAvIHJldmVyc2VkLXNhbXBsZSBzaGltbWVyIChsb25nIHRhaWwpCiAgY2hvcmRzLm4oIlswIDw0IDM%2BXSoyIikuYW5jaG9yKCJENSIpLnZvaWNpbmcoKQogICAgLnNlZ21lbnQoNikuY2xpcChyYW5kLnJhbmdlKC40LC44NSkpCiAgICAucm9vbSguOSkuc2hhcGUoLjIpLmRlbGF5KC41KS5nYWluKC40NSkKKQoubGF0ZSgiWzAgLjAyXSo0Iikuc2l6ZSg0KQoKCi8vIFVuLWNvbW1lbnQgdG8gdXNlIGEgYnJlYWtkb3duIHBhdHRlcm4KLy8gc3RhY2soCi8vICAgcygiYmQiKS5zdHJ1Y3QoIjx4IH4gfiB%2BPiIpLmdhaW4oMC44KSwKLy8gICBzKCJoaCIpLnN0cnVjdCgiPCB%2BIHggfiB4PiIpLmdhaW4oMC4yKSwKLy8gICBjaG9yZHMudm9pY2luZygpLnMoImdtX2VwaWFubzE6MSIpLnJvb20oLjgpLmdhaW4oLjQ1KQovLyApLm1hc2soIjwxIDAgMCAwPi80IikKCg%3D%3D
 
 this was created 'cause i'm bored asf
+
+
+#Code
+
+
+
+samples('github:eddyflux/crate')   
+setcps(.61)                         
+
+let chords = chord("<Am7 Em7>/4").dict('ireal')
+
+stack(
+  stack(
+    // main 808 hits synced to kick root notes
+    n("[0 ~ 0 ~]").set(chords).s("gm_808:1")
+      .gain(1.2).lpf(1200).lpq(4)
+      .segment(8).clip(rand.range(.6,.95))
+      .mask("<1 0 1 0>/4")
+      .phaser(0.8),
+    // a sine sub to fill low end (long sustain)
+    n("0 ~ ~ ~").set(chords).mode("root:g2")
+      .s("sine").gain(.8).lpf(400).segment(4)
+      .mask("<1 0 0 0>/4")
+
+  ).gain(0.95),
+
+  // CHORDS / ELECTRIC PIANO (melancholic, reverb + delay)
+  chords.offset(-1).voicing().s("gm_epiano1:1")
+    .phaser(3).room(.6).delay(.375)
+    .lpf(sine.range(800,2500).slow(12)).gain(.8),
+
+  // MELODY voice (sparse, pitched, vocal-chop like — use a vocal sample if available)
+  n("<0 2 ~ 4>").set(chords).voicing().s("gm_reed1:1")
+    .segment(6).chunk(2, fast(1.2))
+    .delay(.25).room(.4).clip(.7)
+    .rarely(ply("4")).gain(.6),
+
+  // Ambient texture / reversed-sample shimmer (long tail)
+  chords.n("[0 <4 3>]*2").anchor("D5").voicing()
+    .segment(6).clip(rand.range(.4,.85))
+    .room(.9).shape(.2).delay(.5).gain(.45)
+)
+.late("[0 .02]*4").size(4)
+
+
+// Un-comment to use a breakdown pattern
+// stack(
+//   s("bd").struct("<x ~ ~ ~>").gain(0.8),
+//   s("hh").struct("< ~ x ~ x>").gain(0.2),
+//   chords.voicing().s("gm_epiano1:1").room(.8).gain(.45)
+// ).mask("<1 0 0 0>/4")
+
